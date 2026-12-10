@@ -1,0 +1,81 @@
+body {
+    background-color: #e8f6f3;
+}
+
+.page-header {
+    background-color: #117a65;
+    color: white;
+    padding: 15px 25px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+/* ---------- flexbox: four columns side by side ---------- */
+.flex-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px;
+}
+
+.flex-column {
+    flex: 1 1 calc(25% - 12px);
+    min-width: 0;
+}
+
+/* make the form column a bit wider on big screens */
+.flex-column:first-child {
+    flex-grow: 1.4;
+}
+
+.list-heading {
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* ---------- result lists ---------- */
+.result-list {
+    list-style: none;
+    padding: 0;
+    min-height: 40px;
+}
+
+.result-list li {
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    word-break: break-word;
+}
+
+.result-list li.is-true {
+    background-color: #d4efdf;
+    color: #145a32;
+}
+
+.result-list li.is-false {
+    background-color: #fadbd8;
+    color: #78281f;
+}
+
+.algorithm-notes {
+    padding-left: 18px;
+    margin-bottom: 0;
+}
+
+/* medium screens: two columns (2 x 2) */
+@media screen and (max-width: 992px) {
+    .flex-column,
+    .flex-column:first-child {
+        flex: 1 1 calc(50% - 8px);
+    }
+}
+
+/* small screens: everything in one column */
+@media screen and (max-width: 600px) {
+    .flex-row {
+        flex-direction: column;
+    }
+}

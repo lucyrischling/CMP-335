@@ -1,0 +1,91 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #20b3b8;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.1rem;
+    color: #10302f;
+}
+
+/* centered card that never gets wider than 700px */
+.container {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 20px 30px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    color: #0e6e72;
+}
+
+section {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #c7ecee;
+}
+
+/* label and input next to each other on big screens */
+label {
+    display: inline-block;
+    min-width: 120px;
+    font-weight: bold;
+}
+
+input {
+    padding: 8px;
+    margin: 6px 10px 6px 0;
+    font-size: 1rem;
+    border: 2px solid #8fd3d6;
+    border-radius: 5px;
+}
+
+/* clear outline for keyboard users */
+input:focus,
+button:focus {
+    outline: 3px solid #f4a261;
+    outline-offset: 2px;
+}
+
+button {
+    padding: 9px 16px;
+    font-size: 1rem;
+    color: white;
+    background-color: #0e6e72;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #094d50;
+}
+
+/* messages from the JavaScript */
+#rangeMessage,
+#inputMessage {
+    min-height: 1.4em;
+    font-style: italic;
+    color: #9c3d10;
+}
+
+/* small screens: stack labels, inputs and buttons full width */
+@media screen and (max-width: 600px) {
+    .container {
+        margin: 0;
+        border-radius: 0;
+        padding: 15px;
+    }
+
+    label,
+    input,
+    button {
+        display: block;
+        width: 100%;
+    }
+}

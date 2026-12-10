@@ -1,0 +1,15 @@
+{
+  "name": "course-service",
+  "version": "1.0.0",
+  "description": "CMP 335 Module 3.1 - Course back-end service built with Node.js and Express (Mosh tutorials)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "basics": "node node-basics/app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "joi": "^17.13.3"
+  }
+}

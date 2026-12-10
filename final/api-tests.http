@@ -1,0 +1,110 @@
+### Use with the "REST Client" extension in VS Code (click "Send Request")
+@base = http://localhost:3000/api
+
+### ---------- STUDENTS ----------
+GET {{base}}/students
+
+###
+GET {{base}}/students/1
+
+### Not found (ID validation)
+GET {{base}}/students/999
+
+###
+POST {{base}}/students
+Content-Type: application/json
+
+{ "last_name": "Taylor", "first_name": "Jordan", "email": "jordan.taylor@doane.edu" }
+
+### Missing required field -> 400
+POST {{base}}/students
+Content-Type: application/json
+
+{ "first_name": "NoLastName" }
+
+###
+PUT {{base}}/students/2
+Content-Type: application/json
+
+{ "last_name": "Johnson", "first_name": "Brian", "email": "brian.j@doane.edu" }
+
+###
+DELETE {{base}}/students/4
+
+### ---------- FACULTY ----------
+GET {{base}}/faculty
+
+###
+POST {{base}}/faculty
+Content-Type: application/json
+
+{ "last_name": "Patel", "first_name": "Rina" }
+
+### Deletion guard -> 409 (faculty 1 teaches courses)
+DELETE {{base}}/faculty/1
+
+### Allowed (faculty 3 has no courses)
+DELETE {{base}}/faculty/3
+
+### ---------- COURSES ----------
+GET {{base}}/courses
+
+### Faculty schedule
+GET {{base}}/courses/faculty/1
+
+###
+POST {{base}}/courses
+Content-Type: application/json
+
+{ "course_number": "CMP340", "course_name": "Databases", "faculty_id": 2, "enrollment_limit": 20 }
+
+### Faculty must exist -> 400
+POST {{base}}/courses
+Content-Type: application/json
+
+{ "course_number": "CMP999", "course_name": "Bad", "faculty_id": 999, "enrollment_limit": 10 }
+
+###
+PUT {{base}}/courses/2
+Content-Type: application/json
+
+{ "course_number": "CMP210", "course_name": "Data Structures & Algorithms", "faculty_id": 1, "enrollment_limit": 28 }
+
+###
+DELETE {{base}}/courses/4
+
+### ---------- ENROLLMENTS ----------
+GET {{base}}/enrollments
+
+### Student schedule
+GET {{base}}/enrollments/student/1
+
+### Course roster
+GET {{base}}/enrollments/course/1
+
+###
+POST {{base}}/enrollments
+Content-Type: application/json
+
+{ "student_id": 3, "course_id": 1 }
+
+### Duplicate -> 409
+POST {{base}}/enrollments
+Content-Type: application/json
+
+{ "student_id": 1, "course_id": 1 }
+
+### Student doesn't exist -> 400
+POST {{base}}/enrollments
+Content-Type: application/json
+
+{ "student_id": 999, "course_id": 1 }
+
+###
+PUT {{base}}/enrollments/4
+Content-Type: application/json
+
+{ "student_id": 3, "course_id": 3 }
+
+###
+DELETE {{base}}/enrollments/5

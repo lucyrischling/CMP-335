@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Band Instrument Inventory</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>&#127927; Band Instrument Inventory</h1>
+        <p>Every instrument the band owns, and who has it checked out.</p>
+    </header>
+
+    <main class="layout">
+        <!-- left: add / edit form -->
+        <section class="panel form-panel">
+            <h2 id="formTitle">Add an instrument</h2>
+
+            <form id="instrumentForm" novalidate>
+                <input type="hidden" id="editId">
+
+                <label for="instrument">Instrument</label>
+                <input type="text" id="instrument" placeholder="e.g. Clarinet" required>
+
+                <label for="brand">Brand</label>
+                <input type="text" id="brand" placeholder="e.g. Yamaha" required>
+
+                <label for="serialNumber">Serial number</label>
+                <input type="text" id="serialNumber" placeholder="e.g. YCL-12345" required>
+
+                <label for="condition">Condition</label>
+                <select id="condition" required>
+                    <option value="Excellent">Excellent</option>
+                    <option value="Good" selected>Good</option>
+                    <option value="Fair">Fair</option>
+                    <option value="Needs repair">Needs repair</option>
+                </select>
+
+                <label for="checkedOutTo">Checked out to <span class="hint">(leave blank if it's on the shelf)</span></label>
+                <input type="text" id="checkedOutTo" placeholder="Student name">
+
+                <div class="button-row">
+                    <button type="submit" id="saveButton">Add instrument</button>
+                    <button type="button" id="cancelButton" class="secondary hidden">Cancel edit</button>
+                </div>
+            </form>
+
+            <p id="message" role="status"></p>
+        </section>
+
+        <!-- right: the collection -->
+        <section class="panel list-panel">
+            <div class="list-header">
+                <h2>Inventory <span id="count" class="count"></span></h2>
+
+                <label for="showFilter" class="sr-only">Show</label>
+                <select id="showFilter">
+                    <option value="all">All instruments</option>
+                    <option value="available">On the shelf</option>
+                    <option value="checkedOut">Checked out</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Instrument</th>
+                            <th>Brand</th>
+                            <th>Serial #</th>
+                            <th>Condition</th>
+                            <th>Checked out to</th>
+                            <th><span class="sr-only">Actions</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="instrumentRows"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Flexbox</title>
+        <!-- External CSS Tag -->
+        <link rel="stylesheet" href="styles.css">
+        <!-- External JS Tag -->
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <div class="header"> 
+            <h1>Flexbox</h1>
+            <p class="memo-text">cmp335</p>
+            <h2>Responsive Four Entry Layout Using a Flexbox</h2>
+            <p>Resize the browser window to see the responsive effect.</p>
+            <p>On screens narrower than 1024px, the four columns change to two rows of two.</p>
+            <p>On screens narrower than 600px, the columns stack on top of each other in one column.</p>
+        </div>
+        <div class="flex-container">
+            <div class="flexbox-column" id="w3-link">
+                <h3>A link.</h3>
+                <p>Here is a <a href="https://www.w3schools.com" target="_blank">link</a> to the W3Schools website.</p>
+            </div>
+            <div class="flexbox-column" id="trophy-image">
+                <h3>An image.</h3>
+                <img src="Media/335 flexbox image.jpeg" alt="Tweet joke: a student says their dog ate their coding assignment because it only took a couple bytes" class="image">
+            </div>
+            <div class="flexbox-column" id="team-video">
+                <h3>A video.</h3>
+                <video controls class="video">
+                    <source src="Media/ducksong.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="flexbox-column " id="geolocation">
+                <h3>A place.</h3>
+                <p>Click the button to get your coordinates.</p>
+                <button onclick="getLocation()">Get Location</button>
+                <p id="coordinates"></p>
+            </div>
+
+        </div>
+    </body>
+</html>

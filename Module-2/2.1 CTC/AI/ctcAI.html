@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Statistics Calculator</title>
+	<style>
+		body { font-family: Arial, sans-serif; background: #eef3f8; margin: 0; padding: 2rem; }
+		main { max-width: 650px; margin: auto; background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 16px #0002; }
+		.row, .results { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; }
+		label { display: grid; gap: .35rem; font-weight: bold; }
+		input, button { padding: .65rem; font-size: 1rem; border: 1px solid #9aa; border-radius: 5px; }
+		button { background: #1769aa; color: white; border: 0; cursor: pointer; }
+		.result { flex: 1; min-width: 120px; padding: 1rem; background: #e8f3ff; border-radius: 6px; }
+		.result strong { display: block; margin-top: .4rem; font-size: 1.3rem; }
+		#message { min-height: 1.4em; color: #a22; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Mean, Median &amp; Mode Calculator</h1>
+		<p>Set an inclusive range, then add values within that range.</p>
+		<form id="rangeForm" class="row">
+			<label>Low value <input id="low" type="number" step="any" required></label>
+			<label>High value <input id="high" type="number" step="any" required></label>
+			<button type="submit">Set range</button>
+		</form>
+		<form id="valueForm" class="row" hidden>
+			<label>Input value <input id="value" type="number" step="any" required></label>
+			<button type="submit">Add value</button>
+		</form>
+		<p id="message" role="status"></p>
+		<p>Numbers: <span id="numbers">None</span></p>
+		<section class="results" aria-live="polite">
+			<div class="result">Mean<strong id="mean">—</strong></div>
+			<div class="result">Median<strong id="median">—</strong></div>
+			<div class="result">Mode<strong id="mode">—</strong></div>
+		</section>
+	</main>
+	<script>
+		const rangeForm = document.querySelector('#rangeForm');
+		const valueForm = document.querySelector('#valueForm');
+		const message = document.querySelector('#message');
+		const numbers = [];
+		let low, high;
+		const display = n => Number.isInteger(n) ? n : n.toFixed(2);
+
+		rangeForm.addEventListener('submit', event => {
+			event.preventDefault();
+			low = Number(document.querySelector('#low').value);
+			high = Number(document.querySelector('#high').value);
+			if (low > high) {
+				message.textContent = 'Low value must not exceed high value.';
+				valueForm.hidden = true;
+				return;
+			}
+			numbers.length = 0;
+			valueForm.hidden = false;
+			message.textContent = `Enter values from ${low} through ${high}.`;
+			update();
+		});
+
+		valueForm.addEventListener('submit', event => {
+			event.preventDefault();
+			const value = Number(document.querySelector('#value').value);
+			if (value < low || value > high) {
+				message.textContent = `Value must be between ${low} and ${high}.`;
+				return;
+			}
+			numbers.push(value);
+			document.querySelector('#value').value = '';
+			message.textContent = 'Value added.';
+			update();
+		});
+
+		function update() {
+			document.querySelector('#numbers').textContent = numbers.length ? numbers.map(display).join(', ') : 'None';
+			if (!numbers.length) return;
+			const sorted = [...numbers].sort((a, b) => a - b);
+			const mean = numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
+			const center = Math.floor(sorted.length / 2);
+			const median = sorted.length % 2 ? sorted[center] : (sorted[center - 1] + sorted[center]) / 2;
+			const counts = {};
+			sorted.forEach(n => counts[n] = (counts[n] || 0) + 1);
+			const highest = Math.max(...Object.values(counts));
+			const modes = highest > 1 ? Object.keys(counts).filter(n => counts[n] === highest).map(Number) : [];
+			document.querySelector('#mean').textContent = display(mean);
+			document.querySelector('#median').textContent = display(median);
+			document.querySelector('#mode').textContent = modes.length ? modes.map(display).join(', ') : 'No mode';
+		}
+	</script>
+</body>
+</html>

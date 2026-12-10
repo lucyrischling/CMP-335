@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caesar's Cipher | Bacon Ipsum API</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Web Service API Consumer: Caesar's Cipher</h1>
+    </header>
+
+    <!-- flexbox with four columns -->
+    <main class="flex-row">
+
+        <!-- column 1: the JS form -->
+        <section class="flex-column">
+            <h2>Obtain user information</h2>
+
+            <form id="baconForm">
+                <label for="type">All meat or meat with filler?</label>
+                <select id="type" name="type">
+                    <option value="all-meat">All meat</option>
+                    <option value="meat-and-filler">Meat and filler</option>
+                </select>
+
+                <label for="paras">How many paragraphs?</label>
+                <select id="paras" name="paras">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+
+                <label for="algorithm">With what algorithm do you want to encrypt the data?</label>
+                <select id="algorithm" name="algorithm">
+                    <option value="1">Algorithm 1 - Caesar shift (ROT13)</option>
+                    <option value="2">Algorithm 2 - Atbash (A=Z, B=Y...)</option>
+                </select>
+
+                <button type="submit">Get my Bacon Ipsum!</button>
+            </form>
+
+            <p id="statusMessage" role="status"></p>
+        </section>
+
+        <!-- column 2 -->
+        <section class="flex-column">
+            <h2>Returned data in raw JSON</h2>
+            <pre id="rawJson" class="output"></pre>
+        </section>
+
+        <!-- column 3 -->
+        <section class="flex-column">
+            <h2>Returned data as formatted paragraphs</h2>
+            <div id="formattedText" class="output"></div>
+        </section>
+
+        <!-- column 4 -->
+        <section class="flex-column">
+            <h2>Returned data after encrypted</h2>
+            <div id="encryptedText" class="output"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

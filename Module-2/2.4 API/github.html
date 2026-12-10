@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Repo Explorer</title>
+
+    <!-- Bootstrap for layout and styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="github.css">
+</head>
+
+<body class="bg-light">
+    <nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+        <div class="container">
+            <span class="navbar-brand">GitHub Repo Explorer</span>
+            <div class="navbar-nav">
+                <a class="nav-link" href="trivia.html">Music Trivia</a>
+                <a class="nav-link active" aria-current="page" href="github.html">GitHub Repos</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- search form -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form id="searchForm" class="row g-3 align-items-end" novalidate>
+                    <div class="col-md-5">
+                        <label for="username" class="form-label">GitHub username</label>
+                        <input type="text" id="username" class="form-control" placeholder="e.g. octocat" autocomplete="off">
+                        <div class="invalid-feedback">Enter a GitHub username.</div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="sort" class="form-label">Sort repos by</label>
+                        <select id="sort" class="form-select">
+                            <option value="updated">Recently updated</option>
+                            <option value="stars">Most stars</option>
+                            <option value="name">Name (A-Z)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-primary w-100">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="errorBox" class="alert alert-danger d-none" role="alert"></div>
+
+        <div id="loading" class="text-center d-none">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p>Loading...</p>
+        </div>
+
+        <!-- user profile card -->
+        <div id="profile" class="card mb-4 d-none">
+            <div class="card-body d-flex align-items-center gap-3 flex-wrap">
+                <img id="avatar" src="" alt="" class="avatar rounded-circle">
+                <div>
+                    <h2 id="profileName" class="h4 mb-1"></h2>
+                    <p id="profileBio" class="mb-1 text-muted"></p>
+                    <a id="profileLink" href="#" target="_blank" rel="noopener">View on GitHub</a>
+                </div>
+                <div class="ms-auto d-flex gap-2 flex-wrap">
+                    <span class="badge text-bg-primary" id="repoCount"></span>
+                    <span class="badge text-bg-secondary" id="followerCount"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- filter box (shows after a search) -->
+        <div id="filterRow" class="mb-3 d-none">
+            <label for="filter" class="form-label">Filter these repos by name or language</label>
+            <input type="text" id="filter" class="form-control" placeholder="Type to filter...">
+        </div>
+
+        <!-- repo cards go here -->
+        <div id="repos" class="row g-3"></div>
+    </main>
+
+    <footer class="text-center text-muted py-4">
+        Data from the public <a href="https://docs.github.com/en/rest" target="_blank" rel="noopener">GitHub REST API</a>
+    </footer>
+
+    <script src="github.js"></script>
+</body>
+</html>

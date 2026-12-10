@@ -47,6 +47,6 @@ surveyForm.addEventListener("submit", (event) => {
 		return;
 	}
 
-	alert("Your survey was submitted successfully!");
+	alert("Survey received! Thanks, " + username + "!");
 	surveyForm.reset();
 });

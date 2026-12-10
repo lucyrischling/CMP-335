@@ -1,0 +1,33 @@
+.avatar {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+
+.repo-card {
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.repo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.repo-card .card-title a {
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.repo-stats {
+    font-size: 0.85rem;
+}
+
+/* keyboard focus easy to see */
+a:focus,
+button:focus,
+input:focus,
+select:focus {
+    outline: 3px solid #fd7e14;
+    outline-offset: 2px;
+}

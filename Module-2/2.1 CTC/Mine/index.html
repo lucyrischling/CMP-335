@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mean and Median Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="container">
+        <h1>Mean and Median Calculator</h1>
+        <section>
+            <h2>Step 1: Enter a Range</h2>
+
+            <label for="low">Low Value:</label>
+            <input type="number" id="low">
+
+            <label for="high">High Value:</label>
+            <input type="number" id="high">
+
+            <button id="setRangeButton">Set Range</button>
+
+            <p id="rangeMessage" aria-live="polite"></p>
+        </section>
+
+        <!-- Enter numbers -->
+        <section>
+            <h2>Step 2: Enter Numbers</h2>
+
+            <label for="numberInput">Enter a number:</label>
+            <input type="number" id="numberInput">
+
+            <button id="addNumberButton">Add Number</button>
+
+            <p id="inputMessage" aria-live="polite"></p>
+        </section>
+
+        <!-- Results -->
+        <section aria-live="polite">
+            <h2>Results</h2>
+
+            <p><strong>Numbers:</strong> <span id="numbers"></span></p>
+            <p><strong>Mean:</strong> <span id="mean"></span></p>
+            <p><strong>Median:</strong> <span id="median"></span></p>
+            <p><strong>Mode:</strong> <span id="mode"></span></p>
+        </section>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "college-registration",
+  "version": "1.0.0",
+  "description": "CMP 335 Full-Stack Capstone: College Registration System (Node.js, Express, MySQL)",
+  "main": "server.js",
+  "scripts": {
+    "setup-db": "node scripts/setup-db.js",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

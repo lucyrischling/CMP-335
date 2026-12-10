@@ -1,0 +1,231 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eef2f7;
+    color: #1d2a3a;
+}
+
+header {
+    background-color: #1d3557;
+    color: white;
+    padding: 16px 24px;
+}
+
+header h1 {
+    margin: 0 0 4px;
+    font-size: 1.7rem;
+}
+
+header p {
+    margin: 0;
+    opacity: 0.85;
+}
+
+/* flexbox: form on the left, table on the right */
+.layout {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    align-items: flex-start;
+}
+
+.panel {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form-panel {
+    flex: 0 0 320px;
+}
+
+.list-panel {
+    flex: 1;
+    min-width: 0;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    color: #1d3557;
+}
+
+/* ---------- form ---------- */
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.hint {
+    font-weight: normal;
+    color: #66768a;
+    font-size: 0.85rem;
+}
+
+input,
+select {
+    width: 100%;
+    margin-top: 4px;
+    padding: 8px;
+    font-size: 1rem;
+    border: 2px solid #c5d0dd;
+    border-radius: 5px;
+}
+
+input.invalid {
+    border-color: #c0392b;
+}
+
+.button-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+button {
+    padding: 9px 14px;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 5px;
+    background-color: #e76f51;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #c4532f;
+}
+
+button.secondary {
+    background-color: #7d8a99;
+}
+
+button.small {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+}
+
+button.edit {
+    background-color: #2a9d8f;
+}
+
+button.delete {
+    background-color: #c0392b;
+}
+
+input:focus,
+select:focus,
+button:focus {
+    outline: 3px solid #f4a261;
+    outline-offset: 2px;
+}
+
+#message {
+    min-height: 1.3em;
+    margin-bottom: 0;
+}
+
+#message.error {
+    color: #c0392b;
+}
+
+#message.success {
+    color: #1e8449;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ---------- table ---------- */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.list-header select {
+    width: auto;
+    margin: 0;
+}
+
+.count {
+    font-size: 0.9rem;
+    color: #66768a;
+    font-weight: normal;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 9px 8px;
+    border-bottom: 1px solid #e1e7ee;
+    white-space: nowrap;
+}
+
+th {
+    background-color: #f3f6fa;
+    font-size: 0.9rem;
+}
+
+td.actions button + button {
+    margin-left: 6px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.badge.Excellent { background-color: #d4efdf; color: #145a32; }
+.badge.Good { background-color: #d6eaf8; color: #1b4f72; }
+.badge.Fair { background-color: #fcf3cf; color: #7d6608; }
+.badge.Needs { background-color: #fadbd8; color: #78281f; }
+
+.shelf {
+    color: #66768a;
+    font-style: italic;
+}
+
+/* hidden visually but still read by screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+/* small screens: stack the form above the table */
+@media screen and (max-width: 800px) {
+    .layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-panel {
+        flex: none;
+    }
+}

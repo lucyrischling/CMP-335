@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downbeat Reeds | Reeds for Band Kids</title>
+    <link rel="stylesheet" href="landing.css">
+</head>
+
+<body>
+    <!-- FLEXBOX 1: top-bar (2 cells) -->
+    <header class="top-bar">
+        <!-- cell 1: logo -->
+        <div class="top-cell">
+            <a href="placeholder.html">
+                <img src="images/logo.svg" alt="Downbeat Reeds logo" class="logo">
+            </a>
+        </div>
+
+        <!-- cell 2: catalog, login and basket images -->
+        <nav class="top-cell icons">
+            <a href="placeholder.html"><img src="images/catalog.svg" alt="Catalog" class="icon"></a>
+            <a href="placeholder.html"><img src="images/login.svg" alt="Log in" class="icon"></a>
+            <a href="placeholder.html"><img src="images/basket.svg" alt="Shopping basket" class="icon"></a>
+        </nav>
+    </header>
+
+    <!-- FLEXBOX 2: content-area (4 cells) -->
+    <main class="content-area">
+        <!-- cell 1: store name, tagline and catalog link -->
+        <section class="content-cell">
+            <h2>Downbeat Reeds</h2>
+            <p class="tagline">Reeds that don't squeak at the worst moment.</p>
+            <a href="placeholder.html" class="catalog-link">
+                <img src="images/catalog.svg" alt="" class="icon">
+                <span>Shop our catalog!</span>
+            </a>
+
+            <!-- NEW HTML ELEMENT #1: <details> and <summary> (click to open/close) -->
+            <details>
+                <summary>What strength should I get?</summary>
+                <p>Beginners usually start at 2 or 2.5. If your sound is thin or buzzy, try one step harder.</p>
+            </details>
+        </section>
+
+        <!-- cell 2: today's pick -->
+        <section class="content-cell">
+            <h2>Today's pick</h2>
+            <!-- NEW HTML ELEMENT #2: <figure> and <figcaption> (image with a caption) -->
+            <figure>
+                <a href="placeholder.html">
+                    <img src="images/clarinet-reeds.svg" alt="Box of 10 B-flat clarinet reeds, strength 2.5" class="product">
+                </a>
+                <figcaption>Bb Clarinet, strength 2.5 &middot; $30</figcaption>
+            </figure>
+        </section>
+
+        <!-- cell 3: newest arrival -->
+        <section class="content-cell">
+            <h2>Our newest arrival</h2>
+            <figure>
+                <a href="placeholder.html">
+                    <img src="images/alto-sax-reeds.svg" alt="Box of 10 alto saxophone reeds, strength 3" class="product">
+                </a>
+                <figcaption>Alto Sax, strength 3 &middot; $32</figcaption>
+            </figure>
+        </section>
+
+        <!-- cell 4: this month's special -->
+        <section class="content-cell">
+            <h2>This month's special!</h2>
+            <figure>
+                <a href="placeholder.html">
+                    <img src="images/section-pack.svg" alt="Section pack of 50 mixed-strength reeds" class="product">
+                </a>
+                <figcaption>Whole Section Pack, 50 reeds &middot; <mark>$99 (save $21)</mark></figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <!-- FLEXBOX 3: bottom-bar (2 cells) -->
+    <footer class="bottom-bar">
+        <!-- cell 1: contact info -->
+        <div class="bottom-cell">
+            <h2>Contact us!</h2>
+            <address>
+                By phone: 402-555-0142<br>
+                By text: 402-555-0142<br>
+                By email: <a href="placeholder.html">hello@downbeatreeds.com</a>
+            </address>
+        </div>
+
+        <!-- cell 2: Google map pinning the store -->
+        <div class="bottom-cell">
+            <h2>Find us!</h2>
+            <iframe class="map"
+                src="https://maps.google.com/maps?q=Doane%20University%2C%20Crete%2C%20NE&z=15&output=embed"
+                title="Map showing the store location in Crete, Nebraska"
+                loading="lazy"></iframe>
+        </div>
+    </footer>
+</body>
+</html>
