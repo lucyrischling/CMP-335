@@ -1,4 +1,0 @@
-# Safety net for the whole repo
-node_modules/
-.env
-.DS_Store
